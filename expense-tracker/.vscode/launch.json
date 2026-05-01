@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1. Debug FastAPI Backend",
+            "type": "python",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "backend.app:app",
+                "--reload"
+            ],
+            "jinja": true,
+            "justMyCode": true
+        },
+        {
+            "name": "2. Launch Frontend in Edge",
+            "type": "msedge",
+            "request": "launch",
+            "url": "http://127.0.0.1:3000",
+            "webRoot": "${workspaceFolder}/frontend",
+            "preLaunchTask": "Start Frontend Server"
+        },
+        {
+            "name": "3. Launch Frontend in Chrome",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://127.0.0.1:3000",
+            "webRoot": "${workspaceFolder}/frontend",
+            "preLaunchTask": "Start Frontend Server"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Run Full Stack App (Edge)",
+            "configurations": ["1. Debug FastAPI Backend", "2. Launch Frontend in Edge"],
+            "stopAll": true
+        },
+        {
+            "name": "Run Full Stack App (Chrome)",
+            "configurations": ["1. Debug FastAPI Backend", "3. Launch Frontend in Chrome"],
+            "stopAll": true
+        }
+    ]
+}
