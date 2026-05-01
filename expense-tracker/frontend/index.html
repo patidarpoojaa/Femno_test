@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Premium Personal Finance</title>
+    <meta name="description" content="A premium personal finance tool to track your expenses dynamically.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Expense Tracker</h1>
+            <p class="subtitle">Understand where your money is going</p>
+        </header>
+
+        <div class="content-grid">
+            <section class="form-section glass-panel">
+                <h2>Add New Expense</h2>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="e.g. 500" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="Food">Food & Dining</option>
+                            <option value="Transport">Transportation</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" name="description" placeholder="What did you buy?">
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn-primary">
+                        <span class="btn-text">Add Expense</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </section>
+
+            <section class="list-section glass-panel">
+                <div class="list-header">
+                    <h2>Recent Expenses</h2>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="filter-category">Filter</label>
+                            <select id="filter-category">
+                                <option value="">All Categories</option>
+                                <option value="Food">Food & Dining</option>
+                                <option value="Transport">Transportation</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="sort-date">Sort</label>
+                            <select id="sort-date">
+                                <option value="date_desc">Newest First</option>
+                                <option value="date_asc">Oldest First</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-main">
+                        <span class="summary-label">Total Expenses</span>
+                        <span class="summary-value" id="total-amount">₹0.00</span>
+                    </div>
+                    <div class="summary-breakdown" id="summary-breakdown">
+                        <!-- Category breakdown will be injected here -->
+                    </div>
+                </div>
+
+                <div id="loading-state" class="loading-state hidden">
+                    <div class="spinner large"></div>
+                    <p>Loading expenses...</p>
+                </div>
+
+                <div id="error-state" class="error-state hidden">
+                    <p>Failed to load expenses. Please try again.</p>
+                    <button id="retry-btn" class="btn-secondary">Retry</button>
+                </div>
+
+                <div class="expenses-container">
+                    <ul id="expenses-list" class="expenses-list">
+                        <!-- Expense items will be injected here -->
+                    </ul>
+                    <div id="empty-state" class="empty-state hidden">
+                        <p>No expenses found. Add one to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
